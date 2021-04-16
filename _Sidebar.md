@@ -1,4 +1,4 @@
 #### Content
+[IC vs OOC](#speaking-out-of-character-and-in-character)
 [Chat](#chat)  
-[IC vs OOC](#in-character-vs-out-of-character)  
 [Journals](#journals)
