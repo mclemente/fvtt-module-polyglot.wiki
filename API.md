@@ -2,7 +2,8 @@
 
 You can add your own set of alphabets and languages to Polyglot to a system, along with the logic to check for user languages. Doing so is simple. This paragraph will provide an example by showing an implementation of the api for a fictional game system, that contains everything you need to get started. Afterwards the code will be dissected into small parts and explained.
 
-## Full Example
+<details>
+<summary>Full Example</summary>
 
 ```js
 Hooks.once("polyglot.ready", (LanguageProvider) => {
@@ -34,6 +35,8 @@ Hooks.once("polyglot.ready", (LanguageProvider) => {
     polyglot.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
 })
 ```
+
+</details>
 
 ## Explanation of the code
 
