@@ -1,0 +1,7 @@
+# Self-Hosted
+On your Data folder, set a folder for the fonts (e.g. `assets/fonts`).
+On the setting's File Picker, choose that folder, save and reload. The font should now show up in the dropdown selector on the Language Settings menu.
+
+# Forge VTT
+On your Assets Library, set a folder for the fonts (e.g. `assets/fonts`).
+On the setting's File Picker, choose that folder, save and reload. The font should now show up in the dropdown selector on the Language Settings menu.
