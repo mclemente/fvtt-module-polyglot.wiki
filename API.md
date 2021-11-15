@@ -6,7 +6,7 @@ You can add your own set of alphabets and languages to Polyglot to a system, alo
 <summary>Full Example</summary>
 
 ```js
-Hooks.once("polyglot.ready", (LanguageProvider) => {
+Hooks.once("polyglot.init", (LanguageProvider) => {
     class FictionalGameSystemLanguageProvider extends LanguageProvider {
         get originalAlphabets() {
             return {
@@ -41,11 +41,11 @@ Hooks.once("polyglot.ready", (LanguageProvider) => {
 ## Explanation of the code
 
 ```js
-Hooks.once("polyglot.ready", (LanguageProvider) => {
+Hooks.once("polyglot.init", (LanguageProvider) => {
     class FictionalGameSystemLanguageProvider extends LanguageProvider {
 ```
 
-After Polyglot has initialized and is ready to receive API calls it will fire the `polyglot.ready` event. This is the signal for your module/gamesystem that it can now register itself in Polyglot. To do this you'll need to implement a Language Provider. The Hook will provide you with one Argument: The class `LanguageProvider`, which serves as base class for all language providers. To implement a Language Provider you create a subclass of `LanguageProvider`. Within that class you override functions of the base class to implement the functionality you need. No function needs to be overriden for the Language Provider to work, but you probably will need to override `originalAlphabets`, `originalTongues`and `getUserLanguages` according to the system you're trying to support.
+After Polyglot's API has been initialized, it will fire the `polyglot.init` event. This is the signal for your module/gamesystem that it can now register itself in Polyglot. To do this you'll need to implement a Language Provider. The Hook will provide you with one Argument: The class `LanguageProvider`, which serves as base class for all language providers. To implement a Language Provider you create a subclass of `LanguageProvider`. Within that class you override functions of the base class to implement the functionality you need. No function needs to be overriden for the Language Provider to work, but you probably will need to override `originalAlphabets`, `originalTongues`and `getUserLanguages` according to the system you're trying to support.
 
 ```js
         get originalAlphabets() {
