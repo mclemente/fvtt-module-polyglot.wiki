@@ -19,7 +19,7 @@ If you want tokens to speak without sending chat messages (e.g. you're using the
 
 ### Example
 ```js
-async foo(options={}) {
+async function foo(options={}) {
 	//...other logic here
 	const emote = Object.keys(options).length ? {emote: options} : false;
 	await canvas.hud.bubbles.say(token, result, emote);
