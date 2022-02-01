@@ -17,7 +17,7 @@ ChatMessage.create({
 ## canvas.hud.bubbles.say()
 If you want tokens to speak without sending chat messages (e.g. you're using the NPC Chatter module), you need to send a `language` key as part of the emote parameter (same rule as the ChatMessage macro applies).
 
-### Example
+### Examples
 ```js
 async function foo(options={}) {
 	//...other logic here
@@ -25,4 +25,9 @@ async function foo(options={}) {
 	await canvas.hud.bubbles.say(token, "test", emote);
 }
 foo({language: "dwarvish"});
+```
+Or this in case you aren't using emotes at all.
+
+```js
+await canvas.hud.bubbles.say(token, "test", {emote: {language: "dwarvish"}});
 ```
