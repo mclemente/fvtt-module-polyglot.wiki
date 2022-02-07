@@ -83,7 +83,7 @@ The `getUserLanguages` method defines the logic to check for an actor's known la
 - *literate_languages*: Optional variable to be used for systems where literacy isn't tied to being able to speak the language.
 
 ```js
-    polyglot.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
+    game.polyglot.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
 })
 ```
 
