@@ -18,6 +18,9 @@ Attribute Key: `data.traits.languages.value`
 Change Mode: Add
 Effect Value: `tongues` (or whichever name you've chosen for it in lowercase).
 
+### Caveats
+Text on previously sent chat messages won't be unscrambled unless the player changes characters (e.g. clicks another character they Observe/Own) or refreshes the page.
+
 ## Module Compatibility
 ### DAE
 DAE has a `data.traits.languages.all` value, which adds all the game's languages to a character. While that works out, its effect differs from the spells' texts, since *Comprehend Languages* only let's you understand, but not speak a language, and *Tongues* let's you understand and be understood, but not read a language.
