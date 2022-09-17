@@ -2,32 +2,37 @@ If you want to send a message using Polyglot, here's a few things you need to pa
 
 ## ChatMessage
 The message needs to be sent In Character, so it has to be of the type `CONST.CHAT_MESSAGE_TYPES.IC`. It can also be OOC or WHISPER if you toggled the Scramble OOC Chat Messages setting.  
-You can append a `lang` key into the object parameter of the ChatMessage.create() function to make a message to be spoken in that language. The value can be either the key or the value of the of language (e.g. If you have a language set as `"dwarf": "Dwarvish"`, you can send either of them).
+You can append a `lang` key into the object parameter of the ChatMessage.create() function to make a message to be spoken in that language. The value can be either the key or the value of the of language (e.g. if you have a language set as `"dwarf": "Dwarvish"`, you could send either).
 
 ### Example
 ```js
 ChatMessage.create({
-	speaker:game.user,
-	content : "Hello Hello",
-	type: CONST.CHAT_MESSAGE_TYPES.IC,
-	lang: "dwarf" //or "Dwarvish"
-},{chatBubble : false})
+	user: game.userId,
+	speaker: ChatMessage.getSpeaker(),
+	content: "Hello world",
+	type: CONST.CHAT_MESSAGE_TYPES.IC, //2
+	lang: "dwarvish"
+})
 ```
 
-## canvas.hud.bubbles.say()
-If you want tokens to speak without sending chat messages (e.g. you're using the NPC Chatter module), you need to send a `language` key as part of the emote parameter (same rule as the ChatMessage macro applies).
+## canvas.hud.bubbles.broadcast()
+
+This used to be `canvas.hud.bubbles.broadcast()` until V10 changed it.
+
+If you want tokens to speak without sending chat messages, you need to send a `language` key as part of the `options` parameter.
 
 ### Examples
 ```js
-async function foo(options={}) {
-	//...other logic here
-	const emote = Object.keys(options).length ? {emote: options} : false;
-	await canvas.hud.bubbles.say(token, "test", emote);
+let message = "Hello world"
+let options = {
+	//other data
+	language: "dwarvish"
 }
-foo({language: "dwarvish"});
+await canvas.hud.bubbles.broadcast(token, message, options);
 ```
 Or this in case you aren't using emotes at all.
 
 ```js
-await canvas.hud.bubbles.say(token, "test", {emote: {language: "dwarvish"}});
+let message = "Hello world"
+await canvas.hud.bubbles.broadcast(token, message, {language: "dwarvish"});
 ```
