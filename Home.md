@@ -1,4 +1,8 @@
 ## Features
+### Adding Languages
+If your system doesn't have a default way to add languages to characters, you can add languages by adding items with this pattern: `Language (Foo)` for the language `Foo`. The language will then show up on the selector on the chat box.  
+Remember to add the languages to the Custom Languages setting to be able to change the font it uses (you'll notice it isn't there because the name on the selector will be lowercased).
+
 ### Chat
 A language selection dropbox is available above the chat text box so you can select which language you want your character to speak in.
 
