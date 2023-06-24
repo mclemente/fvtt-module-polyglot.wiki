@@ -32,7 +32,7 @@ Hooks.once("polyglot.init", (LanguageProvider) => {
             return [known_languages, literate_languages];
         }
     }
-    polyglot.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
+    game.polyglot.api.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
 })
 ```
 
@@ -83,13 +83,13 @@ The `getUserLanguages` method defines the logic to check for an actor's known la
 - *literate_languages*: Optional variable to be used for systems where literacy isn't tied to being able to speak the language.
 
 ```js
-    game.polyglot.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
+   game.polyglot.api.registerModule("my-module-id", FictionalGameSystemLanguageProvider)
 })
 ```
 
 This line registers the Language Provider class that was just created with Polyglot. The paramater must be the id of the module you're writing. This id must exactly match the id specified in you manifest. As the second parameter the Language Provider class that was just created is passed in.
 
-If you're not writing a module but a game system use `polyglot.registerSystem` instead of `polyglot.registerModule`.
+If you're not writing a module but a game system use `game.polyglot.api.registerSystem` instead of `game.polyglot.api.registerModule`.
 
 ## Additional capabilities of the API
 In addition to the basic capabilities of the API presented in the example above, Polyglot's API offers more capabilities. To learn more about additional capabilities refer to the documentation of the Language base class in [LanguageProvider.js](../module/LanguageProvider.js).
