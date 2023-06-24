@@ -27,7 +27,7 @@ Hooks.once("polyglot.init", (LanguageProvider) => {
         getUserLanguages(actor) {
             let known_languages = new Set();
             let literate_languages = new Set();
-            for (let lang of actor.data.data.attributes.languages.value)
+            for (let lang of actor.system.attributes.languages.value)
                 known_languages.add(lang)
             return [known_languages, literate_languages];
         }
@@ -72,7 +72,7 @@ The getter `originalAlphabets` defines the font used for an alphabet, and the ge
         getUserLanguages(actor) {
             let known_languages = new Set();
             let literate_languages = new Set();
-            for (let lang of actor.data.data.attributes.languages.value)
+            for (let lang of actor.system.attributes.languages.value)
                 known_languages.add(lang)
             return [known_languages, literate_languages];
         }
