@@ -1,6 +1,5 @@
 This article covers features that are default behavior of Foundry VTT to avoid misunderstandings about how the module works.
 ## Actor Permissions
-`Suggested reading: Understanding Core Behavior`
 
 ​If a player has Owner/Observer permission for a character, they will be able to read messages as that character.
 
