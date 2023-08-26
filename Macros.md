@@ -11,8 +11,7 @@ ChatMessage.create({
 	speaker: ChatMessage.getSpeaker(),
 	content: "Hello world",
 	type: CONST.CHAT_MESSAGE_TYPES.IC, //2
-	lang: "dwarvish"
-	// language: "Dwarvish"
+	language: "dwarvish"
 })
 ```
 
