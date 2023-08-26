@@ -8,27 +8,51 @@ You can add your own set of alphabets and languages to Polyglot to a system, alo
 ```js
 Hooks.once("polyglot.init", (LanguageProvider) => {
     class FictionalGameSystemLanguageProvider extends LanguageProvider {
-        get originalAlphabets() {
-            return {
-                "common": "130% Thorass",
-                "dwarvish": "120% Dethek",
-                "elvish": "150% Espruar"
-            };
+        languages = {
+            common: {
+				label: "Common",
+				font: "Thorass",
+				rng: "default",
+			},
+			dwarvish: {
+				label: "Dwarvish",
+				font: "Dethek",
+				rng: "default",
+			},
+			elvish: {
+				label: "Elvish",
+				font: "Espruar",
+				rng: "default"
+			},
+			orcish: {
+				label: "Orcish",
+				font: "Dethek",
+				rng: "default"
+			}
         }
-        get originalTongues() {
-            return {
-                "_default": "common",
-                "common": "common",
-                "dwarvish": "dwarvish",
-                "elvish": "elvish",
-                "orcish": "dwarvish"
-            };
-        }
+		
+		async getLanguages() {
+			const langs = {};
+			if (this.replaceLanguages) {
+				CONFIG.FICTIONAL.spoken = {};
+			}
+			const languagesSetting = game.settings.get("polyglot", "Languages");
+			for (let lang in CONFIG.FICTIONAL.spoken) {
+				langs[lang] = {
+					label: CONFIG.FICTIONAL.spoken[lang],
+					font: languagesSetting[lang]?.font || this.languages[lang]?.font || this.defaultFont,
+					rng: languagesSetting[lang]?.rng ?? "default",
+				};
+			}
+			this.languages = langs;
+		}
+		
         getUserLanguages(actor) {
             let known_languages = new Set();
             let literate_languages = new Set();
-            for (let lang of actor.system.attributes.languages.value)
+            for (let lang of actor.system.attributes.languages.value) {
                 known_languages.add(lang)
+			}
             return [known_languages, literate_languages];
         }
     }
@@ -45,38 +69,82 @@ Hooks.once("polyglot.init", (LanguageProvider) => {
     class FictionalGameSystemLanguageProvider extends LanguageProvider {
 ```
 
-After Polyglot's API has been initialized, it will fire the `polyglot.init` event. This is the signal for your module/gamesystem that it can now register itself in Polyglot. To do this you'll need to implement a Language Provider. The Hook will provide you with one Argument: The class `LanguageProvider`, which serves as base class for all language providers. To implement a Language Provider you create a subclass of `LanguageProvider`. Within that class you override functions of the base class to implement the functionality you need. No function needs to be overriden for the Language Provider to work, but you probably will need to override `originalAlphabets`, `originalTongues`and `getUserLanguages` according to the system you're trying to support.
+### Initialization
+
+After Polyglot's API has been initialized, it will fire the `polyglot.init` event. This is the signal for your module/gamesystem that it can now register itself in Polyglot. To do this you'll need to implement a Language Provider. The Hook will provide you with one Argument: The class `LanguageProvider`, which serves as base class for all language providers. 
+
+### Implementation
+
+To implement a Language Provider you create a subclass of `LanguageProvider`. Within that class you override functions of the base class to implement the functionality you need.
+
+You probably will need to set your own `languages` property, with values for label and font ("rng" is optional). You *can* set languages without a proper label and have the `getLanguages` method set the labels later (for example, for localized language names, since you can't call `game.i18n.localize` on a property).
+
+Of all the systems Polyglot supports, only one doesn't implement a `languages` property because the system has its own setting to add languages.
+
+You probably will need to override `getLanguages` and `getUserLanguages` methods to accomodate them for the specifics of your system.
 
 ```js
-        get originalAlphabets() {
-            return {
-                "common": "130% Thorass",
-                "dwarvish": "120% Dethek",
-                "elvish": "150% Espruar"
-            };
-        }
-        get originalTongues() {
-            return {
-                "_default": "common",
-                "common": "common",
-                "dwarvish": "dwarvish",
-                "elvish": "elvish",
-                "orcish": "dwarvish"
-            };
+		languages = {
+            common: {
+				label: "Common",
+				font: "Thorass",
+				rng: "default",
+			},
+			dwarvish: {
+				label: "Dwarvish",
+				font: "Dethek",
+				rng: "default",
+			},
+			elvish: {
+				label: "Elvish",
+				font: "Espruar",
+				rng: "default"
+			},
+			orcish: {
+				label: "Orcish",
+				font: "Dethek",
+				rng: "default"
+			}
         }
 ```
 
-The getter `originalAlphabets` defines the font used for an alphabet, and the getter `originalTongues` defines the languages and the alphabet it uses.
+The `languages` property has a list of the languages implemented,.
+
+- `label` is a language's name that is shown to users.
+- `font` is a font previously set on LanguageProvider.fonts.
+- `rng` defines randomization used for the language. The other options are `unique` (strings are always unique) and `none` (strings are never randomized).
+
+```js
+		async getLanguages() {
+			const langs = {};
+			if (this.replaceLanguages) {
+				CONFIG.FICTIONAL.languages = {};
+			}
+			const languagesSetting = game.settings.get("polyglot", "Languages");
+			for (let lang in CONFIG.FICTIONAL.languages) {
+				langs[lang] = {
+					label: CONFIG.FICTIONAL.languages[lang],
+					font: languagesSetting[lang]?.font || this.languages[lang]?.font || this.defaultFont,
+					rng: languagesSetting[lang]?.rng ?? "default",
+				};
+			}
+			this.languages = langs;
+		}
+```
+
+The `getLanguages` method is meant to set the label and rng for the languages in a way that the user can change them later. So you should always check for Polyglot's "Languages" setting first like this.
 
 ```js
         getUserLanguages(actor) {
             let known_languages = new Set();
             let literate_languages = new Set();
-            for (let lang of actor.system.attributes.languages.value)
-                known_languages.add(lang)
+            for (let lang of actor.system.attributes.languages.value) {
+				known_languages.add(lang)
+			}
             return [known_languages, literate_languages];
         }
 ```
+
 The `getUserLanguages` method defines the logic to check for an actor's known languages. Its implementation varies from system to system due to where the languages data is set on the template structure.
 
 - *known_languages*: The languages that are known by the actor.
