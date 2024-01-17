@@ -1,0 +1,36 @@
+# Updating "Common" messages
+If you want to update your messages in "Common" to a certain language, edit the `LANGUAGE_KEY` on the following macro:
+
+> [!Note]
+> - If it's a PF2e language, the language key is its lowercased name (e.g. "Taldane" -> "taldane").
+> - If it's a custom language set on Polyglot, you must first create it on PF2e's Homebrew Elements menu first.
+>   - Avoid using special characters. Space and minus (`-`) are ok to use.
+
+```js
+const LANGUAGE_KEY = null;
+
+if (
+  game.settings.get("pf2e", "homebrew.languages").some((l) => l.id === LANGUAGE_KEY)
+  || CONFIG.PF2E.languages[LANGUAGE_KEY]
+) {
+  const changed = Array.from(game.messages)
+    .slice(-100) // You can remove this line to update every message, but it is not advised
+    .filter((m) => m.flags?.polyglot?.language === "common")
+    .map((m) => {
+    return {
+      _id: m._id,
+      "flags.polyglot.language": LANGUAGE_KEY 
+    };
+  });
+  ChatMessage.updateDocuments(changed);
+}
+```
+
+# Setting "Omni"-languages
+You must create the languages on PF2e's Homebrew Elements menu and then add the language to the field you want.
+
+> [!TIP]
+> The "Omni"-languages are meant to simulate the effects of some PF2e spells, such as the *Translate* and *Truespeech* spells, respectively represented by the Omniscient and Omnispeech settings.
+>
+> The Omniglot setting has no gameplay counterpart.
+
