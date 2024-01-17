@@ -26,6 +26,9 @@ if (
 }
 ```
 
+> [!Warning]
+> You can update all Common messages in your world but it is not advised on worlds with lots of chat messages.
+
 # Setting "Omni"-languages
 You must create the languages on PF2e's Homebrew Elements menu and then add the language to the field you want.
 
