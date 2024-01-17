@@ -1,3 +1,12 @@
+# Resetting the Languages' Rarities
+Input the following into the console:
+
+```js
+game.settings.set("pf2e", "homebrew.languageRarities", new (game.settings.get("pf2e", "homebrew.languageRarities").constructor)())
+```
+
+It won't delete any homebrew languages, but they will be reset to Common rarity.
+
 # Updating "Common" messages
 If you want to update your messages in "Common" to a certain language, edit the `LANGUAGE_KEY` on the following macro:
 
