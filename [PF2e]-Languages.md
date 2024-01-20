@@ -50,4 +50,5 @@ You must create the languages on PF2e's Homebrew Elements menu and then add the 
 # Languages aren't being removed from the list
 If the language was a previously default language (e.g. "Taldane" or "Gnomish"), this is merely a visual bug, it won't be removed immediately from the list, but it will be removed properly when saving changes.
 
-If the language wasn't a default language, file an issue.
+> [!Warning]
+> If the language wasn't a default language, file an issue.
