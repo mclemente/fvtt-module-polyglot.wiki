@@ -2,7 +2,7 @@
 If you toggled the Remove Languages module setting off, you must have noticed the original languages are all set to Common rarity. To reset them, input the following into the console:
 
 ```js
-game.settings.set("pf2e", "homebrew.languageRarities", new (game.settings.get("pf2e", "homebrew.languageRarities").constructor)())
+game.settings.set("pf2e", "homebrew.languageRarities", new (game.settings.get("pf2e", "homebrew.languageRarities").constructor)().toObject())
 ```
 
 > [!TIP]
