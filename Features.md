@@ -21,9 +21,6 @@ Hovering over a pip will display that player's name and the names of every owned
 # Journal
 You can write text in a specific script and only players who speak that language will understand it. If they understand the language, hovering over the text will show the language's name.
 
-> [!Warning]
-> The Journal features don't work on the ProseMirror editor (the default editor). If you want to use this feature, you must change the Sheet to TinyMCE.
-
 > [!Caution]
 > **Pay attention to Journal Ownership.** The owner of a journal can scramble/unscramble the contents of a journal, so beware about granting ownership of a journal with scrambled text.
 
