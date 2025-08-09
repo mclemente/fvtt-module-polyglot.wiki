@@ -1,0 +1,1 @@
+To see the bubbles scrambled as a GM you need the "Scramble Messages for GM" setting enabled. You won't see the bubbles scrambled unless you have a token selected.
