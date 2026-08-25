@@ -10,9 +10,9 @@ ChatMessage.create({
 	user: game.userId,
 	speaker: ChatMessage.getSpeaker(),
 	content: "Hello world",
-	type: CONST.CHAT_MESSAGE_TYPES.IC, //2
-	language: "dwarvish"
-})
+	style: CONST.CHAT_MESSAGE_STYLES.IC, //2
+	flags: { polyglot: { language: "dwarvish" } }
+}, { chatBubble: true })
 ```
 
 ## Chat Bubbles
