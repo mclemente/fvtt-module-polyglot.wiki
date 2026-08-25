@@ -17,8 +17,6 @@ ChatMessage.create({
 
 ## Chat Bubbles
 
-This used to be `canvas.hud.bubbles.say()` until V10 changed it.
-
 If you want tokens to speak without sending chat messages, you need to send a `language` key as part of the `options` parameter.
 
 ### Examples
